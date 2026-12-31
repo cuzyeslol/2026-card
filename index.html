@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f0e8">
+  <title>Some People Made This Year.</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+<main>
+
+  <!-- PAGE 1: LANDING -->
+  <section class="landing screen" id="landing">
+    <div class="topline">
+      <span>A card just for you</span>
+      <span>2026 — 2027</span>
+    </div>
+
+    <div class="landing-content">
+      <p class="eyebrow">YOU'RE ONE OF THOSE PEOPLE</p>
+      <h1>Some people<br>made <em>this year.</em></h1>
+
+      <p class="intro">
+        A collection of memories, little moments, dan hal yang aku mau katakan kepadamu.
+      </p>
+
+      <button class="text-button" id="enterBtn">
+        Open your letter <span>↗</span>
+      </button>
+    </div>
+
+    <div class="landing-footer">
+      <span>MADE WITH MEMORIES</span>
+      <span>EST. 2026</span>
+    </div>
+  </section>
+
+
+  <!-- PAGE 2: ACCESS -->
+  <section class="access screen hidden" id="access">
+    <div class="topline">
+      <span>PERSONAL ACCESS</span>
+      <span>02 / 09</span>
+    </div>
+
+    <div class="access-content">
+      <p class="eyebrow">BEFORE YOU ENTER</p>
+      <h2>This one's<br><em>for you.</em></h2>
+      <p class="intro">Enter the little code I gave you.</p>
+
+      <input
+        type="password"
+        id="accessCode"
+        placeholder="Your access code"
+        autocomplete="off"
+      >
+
+      <p class="error hidden" id="errorMessage">
+        Hmm, that doesn't seem right. Try again.
+      </p>
+
+      <button class="text-button" id="unlockBtn">
+        Unlock your card <span>↗</span>
+      </button>
+    </div>
+
+    <div class="landing-footer">
+      <span>PRIVATE COLLECTION</span>
+      <span>2026</span>
+    </div>
+  </section>
+
+
+  <!-- PAGE 3: PERSONAL INTRO + IMPRESSION + MUSIC -->
+  <section class="card screen hidden" id="card">
+    <div class="topline">
+      <span>YOUR 2026 COLLECTION</span>
+      <span>03 / 09</span>
+    </div>
+
+    <div class="card-content">
+      <p class="eyebrow">A NOTE FOR YOU</p>
+      <h2>Haii, <em id="recipientName">you.</em></h2>
+
+      <p class="intro" id="recipientIntro">
+        Before this year becomes another memory,
+        I wanted to make something for you.
+      </p>
+
+      <!-- PERSONAL IMPRESSION -->
+      <div class="impression-section">
+        <p class="eyebrow">A LITTLE OBSERVATION</p>
+        <h3>My impression of you<br>in <em>2026.</em></h3>
+        <p class="impression-intro">So, what are you like?</p>
+        <p class="impression-body" id="impressionBody">
+          [Write your casual impression of this person here.]
+        </p>
+      </div>
+
+      <!-- MUSIC PLAYER -->
+      <div class="music-card" id="musicCard">
+        <div>
+          <p class="eyebrow music-eyebrow">A 2026 song you played that reminds me of your version in 2026</p>
+          <p class="song-title" id="songTitle"></p>
+          <p class="song-artist" id="songArtist"></p>
+        </div>
+
+        <audio id="audioPlayer" preload="metadata"></audio>
+
+        <div class="music-controls">
+          <button id="playBtn" aria-label="Play or pause">▶</button>
+          <button id="goodPartBtn">Skip to the good part ↗</button>
+          <button id="nextSongBtn" class="hidden">Next song →</button>
+        </div>
+
+        <div class="progress-track">
+          <input
+            type="range"
+            id="progressSlider"
+            class="progress-slider"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Song progress"
+            disabled
+          >
+        </div>
+
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <p class="scroll-note">TAKE YOUR TIME</p>
+
+      <div class="page-navigation">
+        <button class="text-button" id="cardBackBtn">
+          ← Back to beginning
+        </button>
+        <button class="text-button" id="cardNextBtn">
+          Continue <span>↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="landing-footer">
+      <span>MADE WITH MEMORIES</span>
+      <span id="footerName">2026</span>
+    </div>
+  </section>
+
+
+  <!-- PAGE 4: PHOTO GALLERY -->
+  <section class="memory screen hidden" id="memory">
+    <div class="topline">
+      <span id="memoryTopline">YOUR 2026 COLLECTION</span>
+      <span>04 / 09</span>
+    </div>
+
+    <div class="memory-content">
+      <p class="eyebrow">THE LITTLE THINGS</p>
+      <h2>A few moments<br>worth <em>keeping.</em></h2>
+
+      <p class="intro">
+        Beberapa momen tidak terlihat seperti sesuatu yang spesial ketika terjadi.
+        Tapi entah, mereka adalah momen yang akan selalu diingat.
+      </p>
+
+      <div class="memory-gallery" id="memoryGallery"></div>
+
+      <div class="memory-empty hidden" id="memoryEmpty">
+        <span class="memory-placeholder-number">A COLLECTION TO COME</span>
+        <p>DM for memories</p>
+      </div>
+
+      <div class="page-navigation">
+        <button class="text-button" id="memoryBackBtn">
+          ← Back to the song
+        </button>
+        <button class="text-button" id="memoryNextBtn">
+          Continue <span>↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="landing-footer">
+      <span>MADE WITH MEMORIES</span>
+      <span id="memoryFooterName">2026</span>
+    </div>
+  </section>
+
+
+  <!-- PAGE 5: PERSONAL LETTER -->
+  <section class="letter screen hidden" id="letter">
+    <div class="topline">
+      <span>A FEW WORDS FOR YOU</span>
+      <span>05 / 09</span>
+    </div>
+
+    <div class="letter-content">
+      <p class="eyebrow">SOMETHING I WANTED TO SAY</p>
+      <h2>A letter,<br><em>just for you.</em></h2>
+
+      <p class="intro">
+      Mungkin aku nggak punya cukup waktu berdua sama kamu untuk bicarain semua ini di 2026.
+      Jadi, aku mau punya sedikit ruang untuk menyampaikan semua hal di 2026 yang aku mau katakan ke kamu.
+      </p>
+
+      <div class="letter-paper">
+        <div class="letter-paper-top">
+          <span>DEAR <span id="letterRecipient">YOU</span>,</span>
+          <span>2026</span>
+        </div>
+
+        <div class="letter-divider"></div>
+
+        <p class="letter-body" id="letterBody">
+          [Write your personal letter here.]
+        </p>
+
+        <div class="letter-signoff">
+          <span>— FROM ME</span>
+        </div>
+      </div>
+
+      <div class="page-navigation">
+        <button class="text-button" id="letterBackBtn">
+          ← Back to memories
+        </button>
+        <button class="text-button" id="letterNextBtn">
+          Continue <span>↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="landing-footer">
+      <span>MADE WITH MEMORIES</span>
+      <span id="letterFooterName">2026</span>
+    </div>
+  </section>
+
+
+  <!-- PAGE 6: THE LITTLE MOMENTS -->
+  <section class="moments screen hidden" id="moments">
+    <div class="topline">
+      <span>THE YEAR, IN LITTLE PIECES</span>
+      <span>06 / 09</span>
+    </div>
+
+    <div class="moments-content">
+      <p class="eyebrow">THINGS I DON'T WANT TO FORGET</p>
+      <h2>The little<br><em>moments.</em></h2>
+
+      <p class="intro">
+        Not everything needs a photograph.
+        Some of the best memories are just little things that happened.
+      </p>
+
+      <div class="moments-list" id="momentsList"></div>
+
+      <div class="page-navigation">
+        <button class="text-button" id="momentsBackBtn">
+          ← Back to your letter
+        </button>
+        <button class="text-button" id="momentsNextBtn">
+          Continue <span>↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="landing-footer">
+      <span>MADE WITH MEMORIES</span>
+      <span id="momentsFooterName">2026</span>
+    </div>
+  </section>
+
+
+  <!-- PAGE 7: AND THAT'S 2026 -->
+  <section class="ending screen hidden" id="ending">
+    <div class="topline">
+      <span>THE YEARBOOK PROJECT</span>
+      <span>07 / 09</span>
+    </div>
+
+    <div class="ending-content">
+      <p class="eyebrow">Sebelum Lanjut Lagi..</p>
+      <h2>And that's<br><em>2026.</em></h2>
+
+      <div class="ending-divider"></div>
+
+      <p class="ending-recipient" id="endingRecipient">
+        A year worth remembering.
+      </p>
+
+      <p class="ending-body" id="endingBody">
+        [Write a short reflection about 2026 here.]
+      </p>
+
+      <p class="ending-thanks">Thank you sudah menjadi perjalanan hidupku di 2026.</p>
+    </div>
+
+    <div class="ending-footer">
+      <span>SOME PEOPLE MADE THIS YEAR.</span>
+      <span>2026 — 2027</span>
+    </div>
+
+    <div class="ending-navigation">
+      <button class="text-button" id="endingBackBtn">
+        ← Back to the moments
+      </button>
+      <button class="text-button" id="endingNextBtn">
+        Looking ahead <span>↗</span>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- PAGE 8: LOOKING FORWARD -->
+  <section class="future screen hidden" id="future">
+    <div class="topline">
+      <span>A NEW CHAPTER</span>
+      <span>08 / 09</span>
+    </div>
+
+    <div class="future-content">
+      <p class="eyebrow">A LITTLE SOMETHING FOR WHAT'S NEXT</p>
+      <h2>Looking forward to<br><em>2027.</em></h2>
+
+      <p class="intro">
+        Tahun baru, kesempatan baru untuk membuat kenangan baru,
+        and hopefully a few more memories together.
+      </p>
+
+      <div class="future-note">
+        <span class="future-note-label">A NOTE FOR NEXT YEAR</span>
+        <p id="futureBody">
+          [Write what you hope for them or for your friendship in 2027.]
+        </p>
+      </div>
+
+      <p class="future-small">Whatever comes next, I hope it's a good one that I get to experience with you.</p>
+
+      <div class="page-navigation">
+        <button class="text-button" id="futureBackBtn">
+          ← Back to 2026
+        </button>
+        <button class="text-button" id="futureNextBtn">
+          One last page <span>↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="landing-footer">
+      <span>ON TO THE NEXT ONE</span>
+      <span>2027</span>
+    </div>
+  </section>
+
+
+  <!-- PAGE 9: FINAL CLOSING -->
+  <section class="final-page screen hidden" id="finalPage">
+    <div class="topline">
+      <span>THE YEARBOOK PROJECT</span>
+      <span>09 / 09</span>
+    </div>
+
+    <div class="final-content">
+      <p class="eyebrow">AND THAT'S ALL!</p>
+
+      <h2>Until<br><em>next time.</em></h2>
+
+      <div class="ending-divider"></div>
+
+      <p class="final-recipient" id="finalRecipient">
+        For you, dan semua yang kita alami di 2026.
+      </p>
+
+      <p class="final-body" id="finalBody">
+        [Write your final goodbye here.]
+      </p>
+
+      <p class="final-signoff">See you in 2027.</p>
+    </div>
+
+    <div class="ending-footer">
+      <span>SOME PEOPLE MADE THIS YEAR.</span>
+      <span>2026 — 2027</span>
+    </div>
+
+    <div class="ending-navigation">
+      <button class="text-button" id="finalBackBtn">
+        ← Back to 2026
+      </button>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- COMPACT PLAYER: PAGES 4–9 -->
+<aside class="mini-player hidden" id="miniPlayer">
+  <div class="mini-player-info">
+    <p class="mini-player-label">NOW PLAYING</p>
+    <p class="mini-player-title" id="miniSongTitle"></p>
+    <p class="mini-player-artist" id="miniSongArtist"></p>
+  </div>
+
+  <div class="mini-player-controls">
+    <button id="miniPlayBtn" aria-label="Play or pause">▶</button>
+    <button id="miniGoodPartBtn" aria-label="Skip to the good part">↠</button>
+    <button id="miniNextSongBtn" class="hidden" aria-label="Next song">→</button>
+  </div>
+
+  <div class="mini-progress-area">
+    <input
+      type="range"
+      id="miniProgressSlider"
+      class="mini-progress-slider"
+      min="0"
+      max="100"
+      value="0"
+      step="0.1"
+      aria-label="Song progress"
+      disabled
+    >
+
+    <div class="mini-time-row">
+      <span id="miniCurrentTime">0:00</span>
+      <span id="miniDuration">0:00</span>
+    </div>
+  </div>
+</aside>
+
+</body>
+</html>
